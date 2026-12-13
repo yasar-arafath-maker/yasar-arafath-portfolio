@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a0a0f" />
+      <stop offset="60%" stop-color="#0f0f17" />
+      <stop offset="100%" stop-color="#14141f" />
+    </linearGradient>
+    <radialGradient id="glow-a" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 120) rotate(35) scale(520 340)">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-b" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1020 520) rotate(-25) scale(460 300)">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accent" x1="88" y1="180" x2="540" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="50%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#glow-a)" />
+  <rect width="1200" height="630" fill="url(#glow-b)" />
+  <rect x="44" y="44" width="1112" height="542" rx="24" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5" />
+
+  <rect x="88" y="92" width="236" height="38" rx="19" fill="#14141f" stroke="#8b5cf6" stroke-opacity="0.45" />
+  <circle cx="110" cy="111" r="5" fill="#34d399" />
+  <text x="126" y="117" fill="#b8b8cc" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">B.Tech IT • Class of 2027</text>
+
+  <text x="88" y="232" fill="#f4f4f8" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="700" letter-spacing="-2">Yasar Arafath S</text>
+  <rect x="88" y="258" width="140" height="5" rx="2.5" fill="url(#accent)" />
+
+  <text x="88" y="330" fill="#b8b8cc" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="400">
+    Final-year B.Tech Information Technology student building practical
+  </text>
+  <text x="88" y="370" fill="#b8b8cc" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="400">
+    software across web, Android, and AI.
+  </text>
+
+  <g transform="translate(88, 456)">
+    <rect width="206" height="44" rx="10" fill="#14141f" stroke="#ffffff" stroke-opacity="0.1" />
+    <text x="20" y="28" fill="#f4f4f8" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500">Full-Stack Web</text>
+  </g>
+  <g transform="translate(310, 456)">
+    <rect width="176" height="44" rx="10" fill="#14141f" stroke="#ffffff" stroke-opacity="0.1" />
+    <text x="20" y="28" fill="#f4f4f8" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500">Android Apps</text>
+  </g>
+  <g transform="translate(502, 456)">
+    <rect width="204" height="44" rx="10" fill="#14141f" stroke="#ffffff" stroke-opacity="0.1" />
+    <text x="20" y="28" fill="#f4f4f8" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500">AI / ML Systems</text>
+  </g>
+
+  <text x="88" y="546" fill="#8b8ba3" font-family="monospace" font-size="18">github.com/yasar-arafath-maker  •  KRCT, Trichy</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ya-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="52%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <linearGradient id="ya-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14141f" />
+      <stop offset="100%" stop-color="#0a0a0f" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#ya-bg)" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="url(#ya-grad)" stroke-opacity="0.55" stroke-width="1.5" />
+  <path d="M16 20L24.5 34V45H29.5V34L38 20H32.6L27 29.5L21.4 20H16Z" fill="#f4f4f8" />
+  <path d="M37 45L44.5 20H49.5L57 45H51.8L50.3 39.5H43.7L42.2 45H37ZM44.9 35.1H49.1L47 26.8L44.9 35.1Z" fill="url(#ya-grad)" />
+</svg>
