@@ -72,7 +72,7 @@ export function Navbar() {
         <Link
           to="/"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="inline-flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-ink-primary"
+          className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap font-display text-base font-bold tracking-tight text-ink-primary"
         >
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line-accent bg-surface text-xs font-bold text-gradient-accent">
             {profile.initials}
@@ -86,7 +86,7 @@ export function Navbar() {
               key={item.sectionId}
               type="button"
               onClick={() => handleNavClick(item.sectionId)}
-              className="rounded-lg px-3 py-1.5 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface hover:text-ink-primary"
+              className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface hover:text-ink-primary xl:px-3"
             >
               {item.label}
             </button>
