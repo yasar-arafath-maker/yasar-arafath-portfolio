@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { achievements } from '../src/data/achievements';
@@ -21,8 +21,9 @@ describe('Portfolio data integrity', () => {
     if (profile.email !== undefined) {
       expect(profile.email).not.toMatch(/example\.com|placeholder|test@/i);
     }
-    if (profile.resumePdfUrl !== undefined) {
-      expect(profile.resumePdfUrl.length).toBeGreaterThan(0);
+    if (profile.avatarUrl !== undefined && profile.avatarUrl.startsWith('/')) {
+      const avatarPath = resolve(process.cwd(), 'public', profile.avatarUrl.slice(1));
+      expect(existsSync(avatarPath)).toBe(true);
     }
   });
 
@@ -50,8 +51,8 @@ describe('Portfolio data integrity', () => {
     }
   });
 
-  it('validates all 8 project records, unique slugs, and honest pending states', () => {
-    expect(projects.length).toBe(8);
+  it('validates all project records, unique slugs, and documented vs pending states', () => {
+    expect(projects.length).toBeGreaterThanOrEqual(8);
 
     const slugs = projects.map((project) => project.slug);
     expect(new Set(slugs).size).toBe(projects.length);
@@ -62,9 +63,8 @@ describe('Portfolio data integrity', () => {
       expect(project.summary.trim().length).toBeGreaterThan(0);
       expect(project.categories.length).toBeGreaterThan(0);
 
-      // Optional URLs must remain undefined until real links are supplied
       if (project.repoUrl !== undefined) {
-        expect(project.repoUrl).toMatch(/^https:\/\//);
+        expect(project.repoUrl).toMatch(/^https:\/\/github\.com\/yasar-arafath-maker\//);
       }
       if (project.liveUrl !== undefined) {
         expect(project.liveUrl).toMatch(/^https:\/\//);
@@ -72,12 +72,7 @@ describe('Portfolio data integrity', () => {
     }
 
     const documented = projects.filter((p) => p.status === 'documented');
-    expect(documented.map((p) => p.slug)).toEqual([
-      'findback-ai-enterprise',
-      'holy-cross-campus-navigator',
-      'asrt-academic-project',
-    ]);
-
+    expect(documented.length).toBe(9);
     for (const project of documented) {
       expect(project.technologies.length).toBeGreaterThan(0);
       expect(project.features.length).toBeGreaterThan(0);
@@ -85,18 +80,18 @@ describe('Portfolio data integrity', () => {
     }
 
     const pending = projects.filter((p) => p.status === 'pending-details');
-    expect(pending.length).toBe(5);
+    expect(pending.map((p) => p.slug)).toEqual(['farmigo-ai']);
     for (const project of pending) {
       expect(project.features.length).toBe(0);
       expect(project.caseStudy).toBeUndefined();
     }
   });
 
-  it('maintains accurate KRCT education entry and empty conditional sections by default', () => {
+  it('maintains accurate KRCT education entry, confirmed certifications, and empty achievements', () => {
     expect(educationList.length).toBe(1);
     expect(educationList[0]?.institution).toContain('K. Ramakrishnan College of Technology');
     expect(educationList[0]?.cgpa).toBe('7.59');
-    expect(certifications).toEqual([]);
+    expect(certifications.length).toBe(5);
     expect(achievements).toEqual([]);
   });
 

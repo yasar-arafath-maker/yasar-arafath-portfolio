@@ -6,22 +6,23 @@ interface AvatarProps {
 }
 
 const sizeClasses = {
-  md: 'h-16 w-16 text-xl',
-  lg: 'h-24 w-24 sm:h-28 sm:w-28 text-2xl sm:text-3xl',
+  md: 'h-20 w-20 text-xl',
+  lg: 'h-32 w-32 sm:h-40 sm:w-40 text-3xl sm:text-4xl',
 };
 
 export function Avatar({ name, initials, avatarUrl, size = 'lg' }: AvatarProps) {
   if (avatarUrl) {
     return (
       <div
-        className={`relative overflow-hidden rounded-2xl border border-line-accent bg-surface p-0.5 ${sizeClasses[size]}`}
+        className={`relative overflow-hidden rounded-2xl border border-line-accent bg-surface p-1 shadow-glow ${sizeClasses[size]}`}
       >
         <img
           src={avatarUrl}
-          alt={name}
-          width={112}
-          height={112}
-          className="h-full w-full rounded-[14px] object-cover"
+          alt={`${name} portrait`}
+          width={540}
+          height={720}
+          loading="eager"
+          className="h-full w-full rounded-xl object-cover object-top"
         />
       </div>
     );

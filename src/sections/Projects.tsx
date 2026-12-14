@@ -39,7 +39,7 @@ export function Projects() {
             id="projects-heading"
             eyebrow="Featured Projects"
             title="Academic & hands-on software builds"
-            description="Three documented case studies with verified technology stacks alongside upcoming project entries awaiting confirmed details and repository links."
+            description="Documented builds backed by public GitHub repositories and academic research, plus upcoming repositories."
           />
 
           <div

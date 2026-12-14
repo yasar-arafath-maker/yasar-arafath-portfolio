@@ -23,22 +23,32 @@
   <url>
     <loc>https://yasar-arafath-portfolio.pages.dev/projects/fraud-detection-ml</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yasar-arafath-portfolio.pages.dev/projects/smart-inventory-management</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yasar-arafath-portfolio.pages.dev/projects/aurova-ai-diary</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yasar-arafath-portfolio.pages.dev/projects/gen-e-dashboard</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yasar-arafath-portfolio.pages.dev/projects/smart-silence-zone</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yasar-arafath-portfolio.pages.dev/projects/plantpulse-iot</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yasar-arafath-portfolio.pages.dev/projects/farmigo-ai</loc>

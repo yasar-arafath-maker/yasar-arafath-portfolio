@@ -12,17 +12,17 @@ export const profile: ProfileData = {
   // Editable field — update after each semester result
   cgpa: '7.59',
   academicStanding: 'No active arrears / backlogs',
-  // TODO: Replace undefined with an imported photo or /avatar.webp once Yasar supplies a portrait
-  avatarUrl: undefined,
-  // TODO: Add Yasar's confirmed contact email address when provided
-  email: undefined,
-  // TODO: Add Yasar's optional phone number if he wishes to display one
+  // Optimized portrait saved in public/avatar.jpg
+  avatarUrl: '/avatar.jpg',
+  // Public contact email listed on Yasar's GitHub profile (github.com/yasar-arafath-maker)
+  email: 'yasararafath.tech@gmail.com',
+  // TODO: Add optional phone number if Yasar wants it published
   phone: undefined,
-  // TODO: Drop resume.pdf into src/assets/ or public/ and assign its URL here when finalized
+  // TODO: Drop resume.pdf into public/resume.pdf and set '/resume.pdf' when finalized
   resumePdfUrl: undefined,
   aboutParagraphs: [
     'I am a final-year B.Tech Information Technology student at K. Ramakrishnan College of Technology (KRCT), Trichy, graduating in 2027 with a latest CGPA of 7.59 and no active arrears or backlogs.',
-    'My work focuses on turning coursework and real campus or organizational problems into functional applications — spanning full-stack web interfaces, cross-platform Android builds with Capacitor and Kotlin, SQL and NoSQL data layers, and applied AI/ML prototypes.',
-    'Rather than staying confined to one layer of the stack, I enjoy learning how backend APIs, database schemas, client UIs, and security fundamentals fit together in practical software.'
+    'Across 30+ public GitHub repositories, I have built hands-on software spanning full-stack web applications, native Android apps in Java and Kotlin, SQL and NoSQL data layers, IoT telemetry systems, and applied AI/ML prototypes.',
+    'I focus on practical engineering fundamentals — clean REST APIs, database design, security awareness, and end-to-end delivery from prototype to tested build.',
   ],
 };
