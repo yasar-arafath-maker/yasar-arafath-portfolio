@@ -1,7 +1,7 @@
 import { ExternalLink, Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
-import { Reveal } from '../components/Reveal';
+import { Reveal, StaggerContainer, StaggerItem } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { profile } from '../data/profile';
 import { socialLinks } from '../data/social';
@@ -14,7 +14,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-line bg-canvas-elevated py-24 lg:py-32"
+      className="border-t border-line bg-canvas-elevated py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -24,15 +24,17 @@ export function Contact() {
             title="Get in touch"
             description="Open to software engineering internships, entry-level developer roles (2027 graduate), and technical collaboration."
           />
+        </Reveal>
 
-          <div className="grid gap-6 lg:grid-cols-3">
-            <Card className="flex flex-col justify-between p-6">
+        <StaggerContainer className="grid gap-5 lg:grid-cols-3">
+          <StaggerItem>
+            <Card interactive className="flex h-full flex-col justify-between p-6">
               <div>
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line-accent bg-canvas text-accent-violet">
+                <div className="mb-3.5 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line-accent bg-canvas text-accent-violet transition-transform duration-300 group-hover:scale-110">
                   <Mail className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="font-display text-lg font-bold text-ink-primary">Direct Email</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                   {profile.email
                     ? profile.email
                     : 'Email coming soon — direct contact address will be published here once confirmed.'}
@@ -45,7 +47,7 @@ export function Contact() {
                 )}
               </div>
 
-              <div className="mt-6">
+              <div className="mt-5">
                 {profile.email ? (
                   <Button href={`mailto:${profile.email}`} variant="primary" size="md">
                     <Mail className="h-4 w-4" aria-hidden="true" />
@@ -62,20 +64,22 @@ export function Contact() {
                 )}
               </div>
             </Card>
+          </StaggerItem>
 
-            {linkedin && (
-              <Card interactive className="flex flex-col justify-between p-6">
+          {linkedin && (
+            <StaggerItem>
+              <Card interactive className="flex h-full flex-col justify-between p-6">
                 <div>
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line-accent bg-canvas text-accent-pink">
+                  <div className="mb-3.5 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line-accent bg-canvas text-accent-pink transition-transform duration-300 group-hover:scale-110">
                     <Linkedin className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <h3 className="font-display text-lg font-bold text-ink-primary">LinkedIn</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                     Connect for internship inquiries, academic collaborations, or professional
                     updates.
                   </p>
                 </div>
-                <div className="mt-6">
+                <div className="mt-5">
                   <Button
                     href={linkedin.url}
                     target="_blank"
@@ -88,21 +92,23 @@ export function Contact() {
                   </Button>
                 </div>
               </Card>
-            )}
+            </StaggerItem>
+          )}
 
-            {github && (
-              <Card interactive className="flex flex-col justify-between p-6">
+          {github && (
+            <StaggerItem>
+              <Card interactive className="flex h-full flex-col justify-between p-6">
                 <div>
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line-accent bg-canvas text-accent-purple">
+                  <div className="mb-3.5 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line-accent bg-canvas text-accent-purple transition-transform duration-300 group-hover:scale-110">
                     <Github className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <h3 className="font-display text-lg font-bold text-ink-primary">GitHub</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                     Explore repositories, code experiments, and commit history across web, Android,
                     and ML work.
                   </p>
                 </div>
-                <div className="mt-6">
+                <div className="mt-5">
                   <Button
                     href={github.url}
                     target="_blank"
@@ -115,9 +121,9 @@ export function Contact() {
                   </Button>
                 </div>
               </Card>
-            )}
-          </div>
-        </Reveal>
+            </StaggerItem>
+          )}
+        </StaggerContainer>
       </div>
     </section>
   );

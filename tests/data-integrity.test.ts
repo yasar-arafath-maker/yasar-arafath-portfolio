@@ -72,7 +72,7 @@ describe('Portfolio data integrity', () => {
     }
 
     const documented = projects.filter((p) => p.status === 'documented');
-    expect(documented.length).toBe(9);
+    expect(documented.length).toBe(11);
     for (const project of documented) {
       expect(project.technologies.length).toBeGreaterThan(0);
       expect(project.features.length).toBeGreaterThan(0);

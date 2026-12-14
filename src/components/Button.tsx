@@ -52,7 +52,7 @@ const disabledStyles =
 export function Button(props: ButtonProps) {
   const { variant = 'primary', size = 'md', children, className = '' } = props;
   const baseClass =
-    'inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 focus-visible:outline-none';
+    'inline-flex items-center justify-center whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none';
 
   if ('to' in props && props.to !== undefined) {
     const { to, variant: _v, size: _s, className: _c, children: _ch, ...rest } = props;

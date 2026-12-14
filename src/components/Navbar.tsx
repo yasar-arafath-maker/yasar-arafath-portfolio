@@ -1,9 +1,10 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
-import { profile } from '../data/profile';
-import { certifications } from '../data/certifications';
 import { achievements } from '../data/achievements';
+import { certifications } from '../data/certifications';
+import { profile } from '../data/profile';
 
 interface NavItem {
   label: string;
@@ -72,7 +73,7 @@ export function Navbar() {
         <Link
           to="/"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap font-display text-base font-bold tracking-tight text-ink-primary"
+          className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap font-display text-base font-bold tracking-tight text-ink-primary transition-transform hover:scale-[1.02]"
         >
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line-accent bg-surface text-xs font-bold text-gradient-accent">
             {profile.initials}
@@ -86,7 +87,7 @@ export function Navbar() {
               key={item.sectionId}
               type="button"
               onClick={() => handleNavClick(item.sectionId)}
-              className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface hover:text-ink-primary xl:px-3"
+              className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium text-ink-secondary transition-all duration-150 hover:-translate-y-0.5 hover:bg-surface hover:text-ink-primary xl:px-3"
             >
               {item.label}
             </button>
@@ -101,31 +102,41 @@ export function Navbar() {
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface text-ink-primary transition-colors hover:border-line-accent lg:hidden"
         >
-          {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          {mobileOpen ? (
+            <X className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Menu className="h-5 w-5" aria-hidden="true" />
+          )}
         </button>
       </div>
 
-      {mobileOpen && (
-        <nav
-          id="mobile-nav-drawer"
-          aria-label="Mobile navigation"
-          className="border-t border-line bg-canvas-elevated px-4 py-4 sm:px-6 lg:hidden"
-        >
-          <ul className="grid grid-cols-2 gap-2">
-            {visibleItems.map((item) => (
-              <li key={item.sectionId}>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick(item.sectionId)}
-                  className="w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-left text-sm font-medium text-ink-secondary transition-colors hover:border-line-accent hover:text-ink-primary"
-                >
-                  {item.label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            id="mobile-nav-drawer"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-line bg-canvas-elevated px-4 sm:px-6 lg:hidden"
+          >
+            <ul className="grid grid-cols-2 gap-2 py-4">
+              {visibleItems.map((item) => (
+                <li key={item.sectionId}>
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick(item.sectionId)}
+                    className="w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-left text-sm font-medium text-ink-secondary transition-colors hover:border-line-accent hover:text-ink-primary"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

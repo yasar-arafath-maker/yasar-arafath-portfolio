@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { BackToTop } from '../src/components/BackToTop';
 import { Footer } from '../src/components/Footer';
 import { Navbar } from '../src/components/Navbar';
+import { ScrollProgress } from '../src/components/ScrollProgress';
 import { HomePage } from '../src/pages/HomePage';
 import NotFound from '../src/pages/NotFound';
 import ProjectCaseStudy from '../src/pages/ProjectCaseStudy';
@@ -15,6 +16,7 @@ function renderRoute(path: string): string {
     <MotionConfig reducedMotion="user">
       <StaticRouter location={path}>
         <div className="flex min-h-screen flex-col">
+          <ScrollProgress />
           <Navbar />
           <main id="main-content" className="flex-1">
             <Routes>

@@ -140,6 +140,48 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'aurora-grid-optimizer',
+    name: 'AURORA Grid Optimizer',
+    summary:
+      'Renewable energy yield forecasting and grid battery storage optimization platform using FastAPI, Scikit-learn, and 3D PV studio.',
+    status: 'documented',
+    categories: ['AI & ML', 'Web & Full-Stack'],
+    technologies: ['Python', 'FastAPI', 'TypeScript', 'Scikit-learn', 'SQLAlchemy', 'Three.js'],
+    features: [
+      'Solar and wind yield forecasting using Gradient Boosting and Random Forest',
+      'Deterministic conservation-of-energy battery charge/discharge optimization',
+      'Interactive SCADA command center UI and 3D Solar Array Twin studio',
+      'FastAPI REST backend with SQLAlchemy/SQLite persistence and pytest suite',
+    ],
+    repoUrl: 'https://github.com/yasar-arafath-maker/Aurora',
+    liveUrl: undefined,
+    caseStudy: {
+      overview:
+        'A microgrid SCADA and renewable energy optimization platform pairing Scikit-learn forecasting models with deterministic battery dispatch logic, natural-language operational explanations, and an interactive 3D photovoltaic studio.',
+      problem:
+        'Microgrid operators need clear daily battery charge/discharge guidance grounded in renewable generation forecasts rather than opaque black-box alerts.',
+      approach:
+        'Built an isolated Python forecasting and conservation-of-energy optimization engine behind a FastAPI REST backend with SQLAlchemy persistence, paired with a TypeScript SCADA command interface and Three.js solar array visualization.',
+      architectureFlow: [
+        {
+          label: 'ML Forecasting Services',
+          detail:
+            'Scikit-learn Gradient Boosting and Random Forest models forecast solar and wind yield intervals.',
+        },
+        {
+          label: 'Deterministic Optimizer & Advisor',
+          detail:
+            'Conservation-of-energy battery scheduler determines CHARGE/DISCHARGE/HOLD actions and plain-language summaries.',
+        },
+        {
+          label: 'SCADA UI & 3D Studio',
+          detail:
+            'FastAPI serves live telemetry views alongside an interactive 3D rooftop solar simulator.',
+        },
+      ],
+    },
+  },
+  {
     slug: 'fraud-detection-ml',
     name: 'Fraud Detection using Machine Learning',
     summary:
@@ -398,6 +440,44 @@ export const projects: Project[] = [
           label: 'Web & Kotlin Android Clients',
           detail:
             'Responsive web UI and Kotlin Android companion app display moisture gauges and alert statuses.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'secure-task-manager-android',
+    name: 'Secure Task Manager Android',
+    summary:
+      'Native Android task management application built with Java, XML layouts, SQLite storage, and salted SHA-256 authentication.',
+    status: 'documented',
+    categories: ['Mobile / PWA'],
+    technologies: ['Java', 'Android SDK', 'XML', 'SQLite', 'SHA-256'],
+    features: [
+      'Local user authentication protected with salted SHA-256 password hashing',
+      'Structured SQLite task persistence for offline mobile reliability',
+      'Native Java and XML Android UI architecture',
+    ],
+    repoUrl: 'https://github.com/yasar-arafath-maker/secure-task-manager-android',
+    liveUrl: undefined,
+    caseStudy: {
+      overview:
+        'A security-conscious native Android task manager written in Java and XML with SQLite persistence and salted SHA-256 credential hashing.',
+      problem:
+        'Simple offline mobile task apps often store user credentials in plain text or skip proper local password hashing.',
+      approach:
+        'Implemented an Android application in Java and XML backed by SQLite where user credentials are protected using salted SHA-256 hashing before storage.',
+      architectureFlow: [
+        {
+          label: 'Android XML & Java UI',
+          detail: 'Native Android screens for authentication and daily task management.',
+        },
+        {
+          label: 'Salted SHA-256 Auth Layer',
+          detail: 'Hashes credentials with per-user salts before database verification.',
+        },
+        {
+          label: 'SQLite Local Storage',
+          detail: 'Stores user and task records reliably offline on Android.',
         },
       ],
     },

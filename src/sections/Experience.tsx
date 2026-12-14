@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ExternalLink, GitBranch, Star } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Card } from '../components/Card';
-import { Reveal } from '../components/Reveal';
+import { Reveal, StaggerContainer, StaggerItem } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { technicalExperiences } from '../data/experience';
 import { githubUsername, socialLinks } from '../data/social';
@@ -27,7 +28,7 @@ export function Experience() {
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 5000);
 
-    fetch(`https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=6`, {
+    fetch(`https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=8`, {
       signal: controller.signal,
       headers: { Accept: 'application/vnd.github+json' },
     })
@@ -37,7 +38,7 @@ export function Experience() {
       })
       .then((data) => {
         if (Array.isArray(data)) {
-          setRepos(data.filter((repo) => !repo.fork).slice(0, 4));
+          setRepos(data.filter((repo) => !repo.fork).slice(0, 5));
         }
       })
       .catch(() => {
@@ -58,7 +59,7 @@ export function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="border-t border-line py-24 lg:py-32"
+      className="border-t border-line py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -68,11 +69,13 @@ export function Experience() {
             title="Project-based engineering & GitHub activity"
             description="Hands-on experience built through academic research, full-stack projects, and public repositories rather than inflated employment titles."
           />
+        </Reveal>
 
-          <div className="grid gap-8 lg:grid-cols-[1.25fr_0.95fr] lg:items-start">
-            <div className="space-y-6">
-              {technicalExperiences.map((item) => (
-                <Card key={item.id} className="p-6">
+        <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+          <StaggerContainer className="space-y-4">
+            {technicalExperiences.map((item) => (
+              <StaggerItem key={item.id}>
+                <Card interactive className="p-5 sm:p-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="font-display text-lg font-bold tracking-tight text-ink-primary">
                       {item.title}
@@ -80,10 +83,10 @@ export function Experience() {
                     <span className="font-mono text-xs text-ink-muted">{item.period}</span>
                   </div>
                   <p className="mt-1 text-xs font-medium text-accent-purple">{item.context}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
                     {item.description}
                   </p>
-                  <ul className="mt-4 space-y-2 text-sm text-ink-secondary">
+                  <ul className="mt-3 space-y-1.5 text-sm text-ink-secondary">
                     {item.highlights.map((highlight) => (
                       <li key={highlight} className="flex items-start gap-2.5">
                         <span
@@ -95,10 +98,12 @@ export function Experience() {
                     ))}
                   </ul>
                 </Card>
-              ))}
-            </div>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
 
-            <Card className="p-6">
+          <Reveal delay={0.1}>
+            <Card className="p-5 sm:p-6">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <GitBranch className="h-4 w-4 text-accent-violet" aria-hidden="true" />
@@ -120,11 +125,13 @@ export function Experience() {
               </div>
 
               {repos.length > 0 ? (
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-4 space-y-2.5">
                   {repos.map((repo) => (
-                    <li
+                    <motion.li
                       key={repo.id}
-                      className="rounded-xl border border-line bg-canvas-elevated p-3.5 transition-colors hover:border-line-accent"
+                      whileHover={{ x: 4 }}
+                      transition={{ type: 'spring', stiffness: 360, damping: 24 }}
+                      className="rounded-xl border border-line bg-canvas-elevated p-3 transition-colors hover:border-line-accent"
                     >
                       <a
                         href={repo.html_url}
@@ -149,18 +156,19 @@ export function Experience() {
                         <div className="mt-2 flex items-center gap-3 text-[11px] text-ink-muted">
                           {repo.language && <span>{repo.language}</span>}
                           <span>
-                            Updated {new Date(repo.updated_at).toLocaleDateString('en-US', {
+                            Updated{' '}
+                            {new Date(repo.updated_at).toLocaleDateString('en-US', {
                               year: 'numeric',
                               month: 'short',
                             })}
                           </span>
                         </div>
                       </a>
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
               ) : (
-                <div className="mt-5 rounded-xl border border-line bg-canvas-elevated p-4 text-sm text-ink-secondary">
+                <div className="mt-4 rounded-xl border border-line bg-canvas-elevated p-4 text-sm text-ink-secondary">
                   <p>
                     {fetchDone
                       ? 'Explore public source repositories and ongoing coursework builds directly on GitHub.'
@@ -180,8 +188,8 @@ export function Experience() {
                 </div>
               )}
             </Card>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

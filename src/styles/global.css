@@ -6,7 +6,7 @@
   html {
     background-color: theme('colors.canvas.DEFAULT');
     color: theme('colors.ink.primary');
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -47,6 +47,13 @@
 
   .border-gradient-subtle {
     border-color: theme('colors.line.accent');
+  }
+
+  .bg-grid-subtle {
+    background-image:
+      linear-gradient(to right, theme('colors.line.DEFAULT') 1px, transparent 1px),
+      linear-gradient(to bottom, theme('colors.line.DEFAULT') 1px, transparent 1px);
+    background-size: 38px 38px;
   }
 }
 

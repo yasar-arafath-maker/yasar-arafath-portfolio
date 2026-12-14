@@ -1,6 +1,6 @@
 import { ExternalLink, Trophy } from 'lucide-react';
 import { Card } from '../components/Card';
-import { Reveal } from '../components/Reveal';
+import { Reveal, StaggerContainer, StaggerItem } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { achievements } from '../data/achievements';
 
@@ -22,10 +22,12 @@ export function Achievements() {
             eyebrow="Achievements"
             title="Milestones & recognitions"
           />
+        </Reveal>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {achievements.map((item) => (
-              <Card key={item.id} className="p-6">
+        <StaggerContainer className="grid gap-6 md:grid-cols-2">
+          {achievements.map((item) => (
+            <StaggerItem key={item.id}>
+              <Card interactive className="p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-3">
                     <Trophy className="mt-1 h-5 w-5 shrink-0 text-accent-pink" aria-hidden="true" />
@@ -54,9 +56,9 @@ export function Achievements() {
                   )}
                 </div>
               </Card>
-            ))}
-          </div>
-        </Reveal>
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
       </div>
     </section>
   );

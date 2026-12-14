@@ -14,7 +14,7 @@ export function Resume() {
     <section
       id="resume"
       aria-labelledby="resume-heading"
-      className="border-t border-line py-24 lg:py-32"
+      className="border-t border-line py-12 sm:py-16"
     >
       <div className="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -24,14 +24,14 @@ export function Resume() {
             title="Curriculum vitae & profiles"
           />
 
-          <Card className="p-6 sm:p-8">
+          <Card interactive className="p-6">
             {profile.resumePdfUrl ? (
               <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
                 <div className="max-w-xl">
                   <h3 className="font-display text-xl font-bold text-ink-primary">
                     Download {profile.name}&rsquo;s Resume
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                     Latest PDF overview covering education at {profile.institutionShort} (CGPA:{' '}
                     {profile.cgpa}), technical skills, and project experience.
                   </p>
@@ -49,7 +49,7 @@ export function Resume() {
                   <h3 className="font-display text-xl font-bold text-ink-primary">
                     Resume PDF is currently being finalized
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                     A downloadable PDF resume is being prepared. In the meantime, you can review
                     verified project work, repositories, and background directly on GitHub and
                     LinkedIn.

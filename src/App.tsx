@@ -1,9 +1,10 @@
+import { MotionConfig } from 'framer-motion';
 import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { MotionConfig } from 'framer-motion';
 import { BackToTop } from './components/BackToTop';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { ScrollProgress } from './components/ScrollProgress';
 import { HomePage } from './pages/HomePage';
 
 const ProjectCaseStudy = lazy(() => import('./pages/ProjectCaseStudy'));
@@ -23,6 +24,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <div className="flex min-h-screen flex-col bg-canvas text-ink-primary">
+          <ScrollProgress />
           <Navbar />
           <main id="main-content" className="flex-1">
             <Suspense fallback={<RouteFallback />}>

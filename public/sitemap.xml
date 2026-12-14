@@ -21,6 +21,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yasar-arafath-portfolio.pages.dev/projects/aurora-grid-optimizer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yasar-arafath-portfolio.pages.dev/projects/fraud-detection-ml</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -47,6 +52,11 @@
   </url>
   <url>
     <loc>https://yasar-arafath-portfolio.pages.dev/projects/plantpulse-iot</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yasar-arafath-portfolio.pages.dev/projects/secure-task-manager-android</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

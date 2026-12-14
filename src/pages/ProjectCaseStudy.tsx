@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,9 +9,12 @@ import {
   FlaskConical,
   Layers,
 } from 'lucide-react';
+import { useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
+import { Reveal, StaggerContainer, StaggerItem } from '../components/Reveal';
 import { SeoHead } from '../components/SeoHead';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
@@ -50,7 +52,12 @@ export default function ProjectCaseStudy() {
             </Button>
           </div>
 
-          <header className="max-w-3xl">
+          <motion.header
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-3xl"
+          >
             <div className="mb-4 flex flex-wrap items-center gap-2">
               {project.categories.map((category) => (
                 <Badge key={category} variant="subtle">
@@ -98,115 +105,128 @@ export default function ProjectCaseStudy() {
                 )}
               </div>
             )}
-          </header>
+          </motion.header>
 
           {project.caseStudy ? (
             <div className="mt-12 space-y-10">
               {project.caseStudy.researchNote && (
-                <div className="rounded-card border border-line-accent bg-surface p-5">
-                  <div className="flex items-start gap-3">
-                    <FlaskConical
-                      className="mt-0.5 h-5 w-5 shrink-0 text-accent-purple"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <h2 className="font-display text-sm font-bold uppercase tracking-wider text-ink-primary">
-                        Academic Research Metric Note
-                      </h2>
-                      <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
-                        {project.caseStudy.researchNote}
-                      </p>
+                <Reveal>
+                  <div className="rounded-card border border-line-accent bg-surface p-5">
+                    <div className="flex items-start gap-3">
+                      <FlaskConical
+                        className="mt-0.5 h-5 w-5 shrink-0 text-accent-purple"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <h2 className="font-display text-sm font-bold uppercase tracking-wider text-ink-primary">
+                          Academic Research Metric Note
+                        </h2>
+                        <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
+                          {project.caseStudy.researchNote}
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
+                </Reveal>
               )}
 
-              <div className="grid gap-6 lg:grid-cols-3">
-                <Card className="p-6">
-                  <h2 className="font-display text-lg font-bold text-ink-primary">Overview</h2>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                    {project.caseStudy.overview}
-                  </p>
+              <StaggerContainer className="grid gap-6 lg:grid-cols-3">
+                <StaggerItem>
+                  <Card interactive className="h-full p-6">
+                    <h2 className="font-display text-lg font-bold text-ink-primary">Overview</h2>
+                    <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                      {project.caseStudy.overview}
+                    </p>
+                  </Card>
+                </StaggerItem>
+
+                <StaggerItem>
+                  <Card interactive className="h-full p-6">
+                    <h2 className="font-display text-lg font-bold text-ink-primary">Problem</h2>
+                    <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                      {project.caseStudy.problem}
+                    </p>
+                  </Card>
+                </StaggerItem>
+
+                <StaggerItem>
+                  <Card interactive className="h-full p-6">
+                    <h2 className="font-display text-lg font-bold text-ink-primary">Approach</h2>
+                    <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                      {project.caseStudy.approach}
+                    </p>
+                  </Card>
+                </StaggerItem>
+              </StaggerContainer>
+
+              <Reveal>
+                <Card className="p-6 sm:p-8">
+                  <div className="mb-6 flex items-center gap-2.5">
+                    <Layers className="h-5 w-5 text-accent-violet" aria-hidden="true" />
+                    <h2 className="font-display text-xl font-bold text-ink-primary">
+                      Architecture Overview
+                    </h2>
+                  </div>
+
+                  <StaggerContainer className="grid gap-4 md:grid-cols-3">
+                    {project.caseStudy.architectureFlow.map((stage, idx) => (
+                      <StaggerItem key={stage.label}>
+                        <div className="relative h-full rounded-xl border border-line bg-canvas-elevated p-5 transition-colors hover:border-line-accent">
+                          <span className="font-mono text-xs font-semibold text-accent-purple">
+                            0{idx + 1}
+                          </span>
+                          <h3 className="mt-2 font-display text-base font-bold text-ink-primary">
+                            {stage.label}
+                          </h3>
+                          <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
+                            {stage.detail}
+                          </p>
+                        </div>
+                      </StaggerItem>
+                    ))}
+                  </StaggerContainer>
                 </Card>
-
-                <Card className="p-6">
-                  <h2 className="font-display text-lg font-bold text-ink-primary">Problem</h2>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                    {project.caseStudy.problem}
-                  </p>
-                </Card>
-
-                <Card className="p-6">
-                  <h2 className="font-display text-lg font-bold text-ink-primary">Approach</h2>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                    {project.caseStudy.approach}
-                  </p>
-                </Card>
-              </div>
-
-              <Card className="p-6 sm:p-8">
-                <div className="mb-6 flex items-center gap-2.5">
-                  <Layers className="h-5 w-5 text-accent-violet" aria-hidden="true" />
-                  <h2 className="font-display text-xl font-bold text-ink-primary">
-                    Architecture Overview
-                  </h2>
-                </div>
-
-                <div className="grid gap-4 md:grid-cols-3">
-                  {project.caseStudy.architectureFlow.map((stage, idx) => (
-                    <div
-                      key={stage.label}
-                      className="relative rounded-xl border border-line bg-canvas-elevated p-5"
-                    >
-                      <span className="font-mono text-xs font-semibold text-accent-purple">
-                        0{idx + 1}
-                      </span>
-                      <h3 className="mt-2 font-display text-base font-bold text-ink-primary">
-                        {stage.label}
-                      </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
-                        {stage.detail}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </Card>
+              </Reveal>
 
               <div className="grid gap-6 lg:grid-cols-2">
-                <Card className="p-6">
-                  <h2 className="font-display text-lg font-bold text-ink-primary">
-                    Implemented Features
-                  </h2>
-                  <ul className="mt-4 space-y-2.5 text-sm text-ink-secondary">
-                    {project.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5">
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-status-success"
-                          aria-hidden="true"
-                        />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
+                <Reveal>
+                  <Card className="h-full p-6">
+                    <h2 className="font-display text-lg font-bold text-ink-primary">
+                      Implemented Features
+                    </h2>
+                    <ul className="mt-4 space-y-2.5 text-sm text-ink-secondary">
+                      {project.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2.5">
+                          <CheckCircle2
+                            className="mt-0.5 h-4 w-4 shrink-0 text-status-success"
+                            aria-hidden="true"
+                          />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Card>
+                </Reveal>
 
-                <Card className="p-6">
-                  <h2 className="font-display text-lg font-bold text-ink-primary">
-                    Technologies Used
-                  </h2>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {project.technologies.map((tech) => (
-                      <Badge key={tech} variant="accent">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                  <p className="mt-6 text-xs text-ink-muted">
-                    {project.repoUrl || project.liveUrl
-                      ? 'Verified project links are displayed above.'
-                      : 'Repository and live deployment URLs are omitted until confirmed for this project.'}
-                  </p>
-                </Card>
+                <Reveal delay={0.08}>
+                  <Card className="h-full p-6">
+                    <h2 className="font-display text-lg font-bold text-ink-primary">
+                      Technologies Used
+                    </h2>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {project.technologies.map((tech) => (
+                        <Badge key={tech} variant="accent">
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                    <p className="mt-6 text-xs text-ink-muted">
+                      {project.repoUrl || project.liveUrl
+                        ? 'Verified project links are displayed above.'
+                        : 'Repository and live deployment URLs are omitted until confirmed for this project.'}
+                    </p>
+                  </Card>
+                </Reveal>
               </div>
 
               {project.caseStudy.screenshots && project.caseStudy.screenshots.length > 0 ? (
@@ -246,30 +266,32 @@ export default function ProjectCaseStudy() {
             </div>
           ) : (
             <div className="mt-12 space-y-6">
-              <Card className="p-6 sm:p-8">
-                <h2 className="font-display text-xl font-bold text-ink-primary">
-                  Case Study Details Pending Confirmation
-                </h2>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
-                  {project.pendingNote ??
-                    'Detailed problem framing, architecture notes, feature list, screenshots, and repository links are currently awaiting confirmation.'}
-                </p>
+              <Reveal>
+                <Card className="p-6 sm:p-8">
+                  <h2 className="font-display text-xl font-bold text-ink-primary">
+                    Case Study Details Pending Confirmation
+                  </h2>
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+                    {project.pendingNote ??
+                      'Detailed problem framing, architecture notes, feature list, screenshots, and repository links are currently awaiting confirmation.'}
+                  </p>
 
-                {project.technologies.length > 0 && (
-                  <div className="mt-6">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                      Confirmed Focus Area
-                    </h3>
-                    <div className="mt-2.5 flex flex-wrap gap-2">
-                      {project.technologies.map((tech) => (
-                        <Badge key={tech} variant="accent">
-                          {tech}
-                        </Badge>
-                      ))}
+                  {project.technologies.length > 0 && (
+                    <div className="mt-6">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                        Confirmed Focus Area
+                      </h3>
+                      <div className="mt-2.5 flex flex-wrap gap-2">
+                        {project.technologies.map((tech) => (
+                          <Badge key={tech} variant="accent">
+                            {tech}
+                          </Badge>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
-              </Card>
+                  )}
+                </Card>
+              </Reveal>
             </div>
           )}
 
