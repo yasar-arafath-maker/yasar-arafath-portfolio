@@ -102,10 +102,10 @@ Locate the project in `src/data/projects.ts`, change `status` to `'documented'`,
 }
 ```
 
-### Replacing the Avatar Initials with a Photo
+### Updating Your Avatar Photo
 
-1. Place an optimized portrait (WebP/AVIF or PNG, e.g., `avatar.webp`) inside `public/` or import it from `src/assets/`.
-2. In `src/data/profile.ts`, set `avatarUrl: '/avatar.webp'` (or the imported asset reference).
+1. Replace `public/avatar.jpg` with an updated optimized portrait (WebP/AVIF or JPEG).
+2. In `src/data/profile.ts`, keep `avatarUrl: '/avatar.jpg'` (or update the filename, or set `undefined` to fall back to the `YA` monogram avatar).
 
 ### Adding Your Resume PDF
 
@@ -117,8 +117,11 @@ Locate the project in `src/data/projects.ts`, change `status` to `'documented'`,
 
 ## Deployment Pipeline (Cloudflare Pages)
 
+- **Live URL**: https://yasar-arafath-portfolio.pages.dev
 - **Framework preset**: Vite
 - **Build command**: `npm run build`
 - **Build output directory**: `dist`
 - **Production branch**: `main`
 - **SPA Routing**: Handled via `public/_redirects` (`/*    /index.html   200`), ensuring direct visits and hard refreshes on `/projects/:slug` resolve cleanly without 404 errors.
+- **CI**: Automated on push/PR to `main` via `.github/workflows/ci.yml` (`npm run check`).
+- **Deploy CLI**: `npm run build && npx wrangler pages deploy dist --project-name=yasar-arafath-portfolio --branch=main` (or connect `yasar-arafath-maker/yasar-arafath-portfolio` in Cloudflare Dashboard **Workers & Pages → Connect to Git** for automatic builds on every push to `main`).
